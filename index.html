@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base com Rodas · Protege os teus eletrodomésticos da ferrugem · 1.400 MT · Paga na Entrega</title>
+<meta name="description" content="Par de bases ajustáveis com 24 rodas. Suporta até 226 kg. Entrega grátis em Maputo e Matola e pagas só na entrega.">
+<meta name="theme-color" content="#0E1A2B">
+
+<!--
+  =====================================================================
+  LANDING PAGE · BASE AJUSTÁVEL COM RODAS
+  ---------------------------------------------------------------------
+  FICHEIROS (na MESMA pasta deste index.html):
+    DP.mp4            → vídeo do topo (tenta tocar com som; se bloqueado, o som liga ao 1.º toque)
+    produto-real.mp4  → vídeo "O que é" (toca sozinho)
+    AED.mp4           → vídeo antes e depois (toca sozinho)
+    vd1.mp4           → gravação de ecrã do áudio 1 (só toca ao clicar)
+    AED2.mp4          → gravação de ecrã do áudio 2 (só toca ao clicar)
+    prova2.jpeg · prova.jpeg  → prints de mensagens
+  ATENÇÃO: os nomes têm de ser IGUAIS, com as mesmas maiúsculas/minúsculas
+  (no Netlify "AED.mp4" e "aed.mp4" são ficheiros diferentes).
+
+  NÚMERO DO WHATSAPP: no fim do ficheiro → var WHATSAPP_NUMERO
+  Sem fontes externas, sem pixel, sem rastreadores.
+  =====================================================================
+-->
+
+<style>
+/* =====================================================================
+   CORES E MEDIDAS
+   ===================================================================== */
+:root{
+  --night:#0B1524;      /* fundo escuro principal */
+  --ink:#13233A;        /* títulos */
+  --ink-2:#1E3352;
+  --bg:#F6F3EC;         /* creme */
+  --card:#FFFFFF;
+  --line:#E7E1D5;
+  --muted:#5E6779;
+  --rust:#D9572B;       /* ferrugem / urgência */
+  --rust-2:#FF8A4C;
+  --rust-soft:#FDE9DF;
+  --green:#1FB457;      /* compra */
+  --green-d:#14903F;
+  --green-soft:#E2F6E9;
+  --gold:#FFC857;
+  --r:22px;
+  --shadow:0 18px 40px -18px rgba(11,21,36,.35);
+  --w:480px;            /* largura do conteúdo no telemóvel */
+}
+@media (min-width:900px){ :root{--w:92%} }
+
+/* =====================================================================
+   BASE
+   ===================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+strong{font-weight:800}
+.page{padding-bottom:90px}
+.section{padding:clamp(56px,7vw,130px) max(16px, calc((100% - var(--w)) / 2))}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:clamp(12px,1vw,17px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--rust);margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+h1{font-size:clamp(36px,5vw,98px);line-height:1.02;font-weight:900;letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.6vw,68px);line-height:1.06;font-weight:900;letter-spacing:-.03em;margin-bottom:clamp(16px,1.6vw,28px)}
+h3{letter-spacing:-.01em}
+.sub{font-size:clamp(17px,1.5vw,27px);color:var(--muted);max-width:40ch}
+
+/* Barra de progresso do scroll */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;
+  background:linear-gradient(90deg,var(--gold),var(--rust-2),var(--rust))}
+
+/* =====================================================================
+   BARRA DE URGÊNCIA
+   ===================================================================== */
+.topbar{
+  position:sticky;top:0;z-index:70;
+  background:linear-gradient(90deg,#B8401C,var(--rust),#B8401C);
+  color:#fff;text-align:center;
+  padding:8px 14px;font-size:clamp(12.5px,1vw,18px);line-height:1.35;
+}
+.topbar b{font-weight:800}
+.timer{
+  display:inline-flex;gap:6px;align-items:center;margin-top:3px;
+  background:rgba(0,0,0,.22);border-radius:999px;padding:2px 11px;
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:.92em;
+}
+.timer::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* =====================================================================
+   1. HERO (escuro, com o vídeo de depoimento num telemóvel)
+   ===================================================================== */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgba(217,87,43,.38), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgba(31,180,87,.18), transparent 70%),
+    var(--night);
+  color:#fff;
+  display:grid;gap:34px;
+  padding-top:clamp(40px,6vw,110px);
+}
+.hero::after{ /* grelha subtil */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg,#000,transparent 85%);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);
+}
+.hero > *{position:relative;z-index:1}
+.alert{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,138,76,.14);border:1px solid rgba(255,138,76,.4);
+  color:#FFB48A;font-weight:800;font-size:clamp(13px,1.1vw,20px);
+  border-radius:999px;padding:.45em 1em;margin-bottom:18px;
+}
+.hero h1{color:#fff}
+.rust{
+  background:linear-gradient(100deg,#FFB067 0%,#FF7A3D 35%,#C9471D 70%,#FFB067 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;
+}
+@keyframes shine{to{background-position:-220% 0}}
+.under{position:relative;white-space:nowrap}
+.under::after{
+  content:"";position:absolute;left:0;right:0;bottom:.04em;height:.12em;border-radius:4px;
+  background:var(--rust);transform-origin:left;transform:scaleX(0);
+  animation:draw .9s .9s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes draw{to{transform:scaleX(1)}}
+.hero .sub{color:#B9C3D3;margin-top:18px}
+.hero .sub strong{color:#fff}
+
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:900;font-size:clamp(16px,1.25vw,23px);text-decoration:none;
+  border-radius:16px;padding:.95em 1.5em;transition:transform .15s;
+}
+.btn:active{transform:scale(.97)}
+@media (max-width:899px){.ctas .btn{flex:1 1 100%}}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 6px 0 var(--green-d),0 18px 34px -10px rgba(31,180,87,.6)}
+.btn-ghost{border:2px solid rgba(255,255,255,.25);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:clamp(13.5px,1.05vw,19px);color:#D6DEEA;font-weight:600}
+.chips span{display:inline-flex;align-items:center;gap:7px}
+.chips svg{color:var(--green)}
+
+/* Telemóvel com o vídeo */
+.stage{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
+.phone{
+  position:relative;width:min(100%,420px);
+  border-radius:34px;padding:8px;
+  background:linear-gradient(160deg,#2B3A52,#0A1220);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -20px rgba(0,0,0,.7),0 0 120px -20px rgba(217,87,43,.45);
+}
+.phone .screen{position:relative;width:100%;aspect-ratio:9/16;border-radius:27px;overflow:hidden;background:#1a2638}
+.phone .screen::before{content:"Depoimentos.mp4";position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:18px;color:rgba(255,255,255,.4);font-size:13px}
+.phone video{position:relative;width:100%;height:100%;object-fit:cover}
+.phone::before{ /* "ilha" do telemóvel (escondida para não tapar o vídeo) */
+  display:none;
+  content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);
+  width:30%;height:22px;border-radius:20px;background:#05090F;z-index:3;
+}
+.sound{
+  position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14px;
+  background:rgba(255,255,255,.92);color:var(--ink);
+  border-radius:999px;padding:10px 16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);animation:bob 2.4s ease-in-out infinite;
+}
+.sound[hidden]{display:none}
+@keyframes bob{50%{transform:translate(-50%,-5px)}}
+.live{
+  position:absolute;top:14px;left:14px;z-index:3;
+  display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;
+  border-radius:999px;padding:4px 10px;
+}
+.live i{width:7px;height:7px;border-radius:50%;background:#FF4D4D;animation:blink 1.2s infinite}
+
+/* TELEMÓVEL: título → texto → VÍDEO → botão → vantagens */
+@media (max-width:899px){
+  .hero{display:flex;flex-direction:column;gap:0;padding-top:28px}
+  .hero-text{display:contents}
+  .hero .alert{order:1;align-self:flex-start}
+  .hero h1{order:2}
+  .hero .sub{order:3;margin-top:12px}
+  .hero .stage{order:4;margin-top:22px;padding-bottom:4px}
+  .hero .ctas{order:5;margin-top:18px}
+  .hero .chips{order:6;margin-top:16px;justify-content:center}
+  .phone{width:min(82%,420px,calc((100svh - 190px) * .5625 + 16px))}
+  .hero .float{display:none}
+  .float{padding:8px 11px}
+  .float .ic{width:30px;height:30px;flex-basis:30px;font-size:15px}
+  .f1{left:-6px;top:24%}.f2{right:-6px;top:52%}.f3{left:-2px;bottom:20%}
+  .hero h1{font-size:33px}
+  .hero .alert{font-size:12.5px;margin-bottom:14px}
+}
+
+/* Distintivos a flutuar à volta do telemóvel */
+.float{
+  position:absolute;z-index:4;
+  display:flex;align-items:center;gap:10px;
+  background:#fff;color:var(--ink);border-radius:16px;
+  padding:10px 14px;box-shadow:0 18px 36px -12px rgba(0,0,0,.45);
+  font-size:clamp(12px,1vw,17px);font-weight:700;line-height:1.15;
+  animation:float 5s ease-in-out infinite;
+}
+.float b{display:block;font-size:1.45em;font-weight:900;letter-spacing:-.02em}
+.float .ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 36px}
+.f1{top:14%;left:0}
+.f1 .ic{background:var(--rust-soft)}
+.f2{top:46%;right:0;animation-delay:-1.6s}
+.f2 .ic{background:var(--green-soft)}
+.f3{bottom:12%;left:2%;animation-delay:-3.2s}
+.f3 .ic{background:#FFF4D6}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Entrada animada do topo */
+.rise{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}.d4{animation-delay:.46s}.d5{animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* =====================================================================
+   FAIXA EM MOVIMENTO
+   ===================================================================== */
+.marquee{background:var(--green);color:#fff;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.08)}
+.marquee .track{display:inline-flex;gap:40px;padding:14px 0;animation:mq 26s linear infinite;font-weight:900;font-size:clamp(15px,1.3vw,24px);letter-spacing:.02em}
+.marquee span{display:inline-flex;align-items:center;gap:40px}
+.marquee span::after{content:"✦";opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* =====================================================================
+   MÍDIA GERAL
+   ===================================================================== */
+.media{position:relative;border-radius:var(--r);overflow:hidden;background:#1d2a3e;box-shadow:var(--shadow)}
+.media::before{
+  content:attr(data-label);position:absolute;inset:0;
+  display:flex;align-items:flex-end;justify-content:center;padding:16px;
+  color:rgba(255,255,255,.45);font-size:13px;
+}
+.media video,.media img{position:relative;width:100%;height:100%;object-fit:cover}
+.r11{aspect-ratio:1/1}
+.r45{aspect-ratio:4/5}
+.r916{aspect-ratio:9/16}
+.tag{
+  position:absolute;top:14px;left:14px;z-index:2;
+  display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:5px 11px;
+}
+.tag i{width:7px;height:7px;border-radius:50%;background:#FF4D4D;animation:blink 1.2s infinite}
+
+/* =====================================================================
+   2. O QUE É
+   ===================================================================== */
+.what{background:var(--card);display:grid;gap:28px}
+.what p{font-size:clamp(17px,1.5vw,27px)}
+.specs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.specs span{
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;
+  padding:.5em 1.05em;font-size:clamp(14px,1.1vw,20px);font-weight:800;
+}
+
+/* =====================================================================
+   SERVE PARA QUÊ
+   ===================================================================== */
+.uses{display:grid;gap:14px}
+.use{
+  position:relative;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(20px,2vw,36px);
+  transition:transform .25s, box-shadow .25s;
+}
+.use:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.use .em{
+  width:clamp(56px,4.4vw,84px);height:clamp(56px,4.4vw,84px);border-radius:18px;
+  display:flex;align-items:center;justify-content:center;font-size:clamp(28px,2.2vw,44px);margin-bottom:16px;
+}
+.use:nth-child(1) .em{background:#E3F0FF}
+.use:nth-child(2) .em{background:var(--rust-soft)}
+.use:nth-child(3) .em{background:var(--green-soft)}
+.use h3{font-size:clamp(19px,1.6vw,30px);font-weight:900;margin-bottom:6px}
+.use p{font-size:clamp(15px,1.2vw,22px);color:var(--muted)}
+.measure{
+  margin-top:14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  background:var(--ink);color:#DCE3EE;border-radius:var(--r);
+  padding:clamp(18px,1.8vw,32px) clamp(20px,2vw,36px);font-size:clamp(15px,1.25vw,23px);
+}
+.measure b{font-size:clamp(30px,3vw,56px);font-weight:900;color:var(--rust-2);letter-spacing:-.02em}
+
+/* =====================================================================
+   3. DOR (fundo cor de ferrugem)
+   ===================================================================== */
+.pain{
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(255,138,76,.22), transparent 70%),
+    linear-gradient(180deg,#2A130C,#170B08);
+  color:#F2D9CC;text-align:center;
+}
+.pain .eyebrow{color:var(--rust-2);justify-content:center}
+.pain h2{color:#fff;max-width:18ch;margin-left:auto;margin-right:auto}
+.pain-list{display:grid;gap:12px;max-width:900px;margin:26px auto 0;text-align:left}
+.pain-list div{
+  display:flex;gap:14px;align-items:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:16px 18px;font-size:clamp(16px,1.4vw,26px);
+}
+.pain-list .x{flex:0 0 34px;height:34px;border-radius:50%;background:rgba(217,87,43,.25);color:#FF9E73;display:flex;align-items:center;justify-content:center;font-weight:900}
+.pain-list strong{color:#fff}
+.turn{
+  max-width:900px;margin:22px auto 0;text-align:left;
+  background:linear-gradient(90deg,rgba(31,180,87,.22),rgba(31,180,87,.06));
+  border:1px solid rgba(31,180,87,.45);border-radius:18px;
+  padding:18px 20px;font-size:clamp(17px,1.5vw,28px);color:#fff;
+}
+
+/* =====================================================================
+   4. ANTES E DEPOIS + CARACTERÍSTICAS
+   ===================================================================== */
+.help{display:grid;gap:26px}
+.ba-labels{position:absolute;left:14px;right:14px;top:14px;z-index:2;display:flex;justify-content:space-between;pointer-events:none}
+.ba-labels span{background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:900;letter-spacing:.08em;border-radius:9px;padding:5px 10px}
+.ba-labels span:last-child{background:var(--green)}
+.features{display:grid;gap:12px;align-content:center}
+.feat{
+  display:flex;gap:16px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(16px,1.6vw,28px);
+}
+.feat .ico{
+  flex:0 0 clamp(48px,3.8vw,70px);height:clamp(48px,3.8vw,70px);border-radius:14px;
+  background:var(--green-soft);color:var(--green-d);display:flex;align-items:center;justify-content:center;
+}
+.feat .ico svg{width:45%;height:45%}
+.feat h3{font-size:clamp(17px,1.5vw,28px);font-weight:900;line-height:1.2}
+.feat p{font-size:clamp(14.5px,1.15vw,21px);color:var(--muted)}
+.feat .big{color:var(--rust)}
+
+/* =====================================================================
+   NÚMEROS (contam ao aparecer)
+   ===================================================================== */
+.stats{
+  background:var(--night);color:#fff;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  padding-top:0;padding-bottom:0;
+}
+.stat{padding:clamp(28px,3.4vw,64px) 10px;text-align:center;position:relative}
+.stat:nth-child(odd)::after{content:"";position:absolute;right:0;top:25%;bottom:25%;width:1px;background:rgba(255,255,255,.12)}
+.stat b{display:block;font-size:clamp(40px,5vw,96px);font-weight:900;letter-spacing:-.04em;line-height:1;
+  background:linear-gradient(180deg,#fff,#9FB0C8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b small{font-size:.42em;letter-spacing:0}
+.stat > span{display:block;margin-top:8px;color:#9FB0C8;font-weight:700;font-size:clamp(13px,1.1vw,20px)}
+
+/* =====================================================================
+   5. PROVA SOCIAL (estilo WhatsApp)
+   ===================================================================== */
+.chat{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.chat-head{background:#075E54;color:#fff;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.chat-head .av{width:42px;height:42px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-weight:900}
+.chat-head b{display:block;font-size:clamp(15px,1.15vw,22px);line-height:1.2}
+.chat-head small{font-size:12.5px;opacity:.8}
+.chat-body{
+  background-color:#ECE5DD;
+  background-image:radial-gradient(rgba(0,0,0,.04) 1.2px,transparent 1.3px),radial-gradient(rgba(0,0,0,.03) 1.2px,transparent 1.3px);
+  background-size:22px 22px;background-position:0 0,11px 11px;
+  padding:16px 12px;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;
+}
+.day{grid-column:1/-1;justify-self:center;background:#E1F2FB;color:#4A5A6A;font-size:12px;font-weight:700;border-radius:8px;padding:4px 10px}
+.bubble{position:relative;background:#fff;border-radius:0 12px 12px 12px;padding:5px;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.bubble::before{content:"";position:absolute;top:0;left:-7px;border-top:9px solid #fff;border-left:8px solid transparent}
+.who{font-size:clamp(12px,1vw,18px);font-weight:800;padding:2px 5px 5px}
+.c1{color:#D3396D}.c2{color:#1F7AEC}
+.bubble .media{border-radius:9px;box-shadow:none}
+.meta{text-align:right;font-size:11px;color:#8696A0;padding:3px 4px 0}
+
+/* Gravações de áudio: mostram a 1.ª imagem e só tocam ao clicar */
+.tap{
+  position:absolute;inset:0;z-index:2;border:0;cursor:pointer;font:inherit;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55));
+}
+.tap .circle{
+  width:58px;height:58px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 8px rgba(37,211,102,.25);animation:pulse 2s infinite;
+}
+.tap .circle svg{margin-left:4px}
+.tap span:last-child{font-weight:800;font-size:clamp(12.5px,1vw,18px);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@keyframes pulse{50%{box-shadow:0 0 0 15px rgba(37,211,102,.05)}}
+
+/* Prints: imagem inteira, sem cortar */
+.media.print{min-height:160px;background:#fff;cursor:zoom-in}
+.media.print::before{color:#8696A0}
+.media.print img{height:auto;object-fit:contain}
+
+/* =====================================================================
+   DÚVIDAS
+   ===================================================================== */
+.faq{display:grid;gap:10px;align-items:start}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1em 1.2em;transition:border-color .2s}
+.faq details[open]{border-color:var(--ink)}
+.faq summary{font-weight:800;font-size:clamp(15.5px,1.3vw,24px);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";flex:0 0 28px;height:28px;border-radius:50%;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;color:var(--rust);font-size:20px;transition:transform .25s;
+}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--rust);color:#fff}
+.faq details p{font-size:clamp(15px,1.2vw,22px);color:var(--muted);margin-top:8px}
+
+/* =====================================================================
+   6. OFERTA (cartão com borda animada)
+   ===================================================================== */
+.offer{
+  scroll-margin-top:80px;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(31,180,87,.22), transparent 70%),
+    var(--night);
+  color:#fff;
+}
+.offer-head{text-align:center;margin-bottom:clamp(26px,3vw,56px)}
+.offer-head .eyebrow{color:var(--gold);justify-content:center}
+.offer-head h2{color:#fff}
+.offer-head .timer{font-size:clamp(14px,1.2vw,22px);padding:6px 16px;background:rgba(255,255,255,.08)}
+
+.glow{position:relative;border-radius:28px;padding:3px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(31,180,87,.55)}
+.glow::before{
+  content:"";position:absolute;inset:-60%;
+  background:conic-gradient(from 0deg,var(--green),transparent 25%,var(--gold) 50%,transparent 75%,var(--green));
+  animation:spin 6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(1turn)}}
+.offer-card{position:relative;background:#fff;color:var(--ink);border-radius:25px;padding:clamp(22px,3vw,56px);display:grid;gap:22px}
+.ribbon{
+  justify-self:start;display:inline-block;
+  background:var(--rust);color:#fff;font-size:clamp(12px,1vw,17px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+  border-radius:999px;padding:6px 14px;
+}
+.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.price s{color:var(--muted);font-size:clamp(18px,1.6vw,30px)}
+.price b{font-size:clamp(56px,6vw,120px);font-weight:900;letter-spacing:-.05em;line-height:.95}
+.price b small{font-size:.38em;letter-spacing:0}
+.save{justify-self:start;display:inline-block;background:var(--rust-soft);color:var(--rust);font-weight:900;font-size:clamp(13px,1vw,18px);border-radius:9px;padding:4px 10px}
+.incl{list-style:none;display:grid;gap:12px}
+.incl li{display:flex;gap:12px;align-items:center;font-size:clamp(15.5px,1.35vw,25px)}
+.incl li svg{flex:0 0 26px;height:26px;padding:4px;border-radius:50%;background:var(--green-soft);color:var(--green-d)}
+.seal{
+  display:flex;align-items:center;gap:16px;
+  background:var(--green-soft);border:1.5px dashed var(--green);border-radius:18px;padding:16px;
+}
+.stamp{
+  flex:0 0 74px;height:74px;border-radius:50%;background:var(--green);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;font-size:11px;line-height:1.05;text-align:center;
+  box-shadow:0 0 0 4px #fff,0 0 0 6px var(--green);transform:rotate(-10deg);
+}
+.stamp b{font-size:18px}
+.seal p{font-size:clamp(14px,1.15vw,21px);color:#1F4D30}
+.seal p strong{display:block;font-size:1.2em;color:#0F3A20}
+
+/* Formulário */
+.order{display:grid;gap:13px}
+.order h3{font-size:clamp(19px,1.6vw,30px);font-weight:900}
+.order label{display:grid;gap:6px;font-size:clamp(13.5px,1vw,18px);font-weight:800}
+.order .lbl{font-size:clamp(13.5px,1vw,18px);font-weight:800;margin-bottom:-6px}
+.order input[type=text],.order input[type=tel],.order select{
+  width:100%;font:inherit;font-size:clamp(16px,1.2vw,21px);font-weight:500;color:var(--ink);
+  background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:.75em .85em;
+  appearance:none;-webkit-appearance:none;transition:border-color .2s, box-shadow .2s;
+}
+.order input:focus,.order select:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(31,180,87,.15)}
+.tel{display:flex}
+.tel em{font-style:normal;font-weight:800;font-size:clamp(16px,1.2vw,21px);background:#fff;border:1.5px solid var(--line);border-right:0;border-radius:13px 0 0 13px;padding:0 .7em;display:flex;align-items:center}
+.tel input{border-radius:0 13px 13px 0 !important}
+.err{display:none;color:var(--rust);font-size:12.5px;font-weight:700}
+.err.show{display:block}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;font-size:clamp(15px,1.2vw,21px);border:1.5px solid var(--line);border-radius:13px;padding:.7em;background:var(--bg);cursor:pointer;transition:.2s}
+.seg input:checked + span{border-color:var(--green);background:var(--green-soft);color:var(--green-d)}
+.check{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;font-size:clamp(14px,1.05vw,19px) !important;line-height:1.4}
+.check input{flex:0 0 22px;height:22px;margin-top:2px;accent-color:var(--green)}
+.btn-wa{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  border:0;cursor:pointer;font-family:inherit;
+  background:var(--green);color:#fff;font-size:clamp(16px,1.4vw,26px);font-weight:900;white-space:nowrap;
+  border-radius:16px;padding:1em 12px;
+  box-shadow:0 6px 0 var(--green-d),0 18px 30px -10px rgba(31,180,87,.6);
+  animation:nudge 3s ease-in-out infinite;
+}
+.btn-wa:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-d)}
+.btn-wa:disabled{background:#B9C2CC;box-shadow:0 6px 0 #9AA4AF;animation:none;cursor:not-allowed}
+@keyframes nudge{0%,86%,100%{transform:none}91%{transform:scale(1.03)}96%{transform:scale(.99)}}
+.btn-sub{text-align:center;font-size:clamp(13px,1vw,18px);color:var(--muted)}
+.secure{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:clamp(12px,.95vw,16px);color:var(--muted);font-weight:700}
+
+footer{text-align:center;font-size:clamp(12px,.95vw,16px);color:#8C97AA;padding:28px 16px 10px;background:var(--night)}
+
+/* =====================================================================
+   BARRA FIXA EM BAIXO
+   ===================================================================== */
+.sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:flex;justify-content:center;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.1);
+  transform:translateY(110%);transition:transform .35s ease;
+}
+.sticky.show{transform:none}
+.sticky .in{width:100%;max-width:var(--w);display:flex;align-items:center;gap:12px}
+.sticky .p{line-height:1.15}
+.sticky .p b{display:block;font-size:clamp(20px,1.6vw,30px);font-weight:900;letter-spacing:-.02em}
+.sticky .p small{font-size:clamp(11.5px,.9vw,16px);color:var(--green-d);font-weight:800}
+.sticky a{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--green);color:#fff;text-decoration:none;font-weight:900;font-size:clamp(16px,1.25vw,22px);
+  border-radius:13px;padding:14px 10px;box-shadow:0 4px 0 var(--green-d);
+}
+
+/* Ampliar prints */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,9,15,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:92vh;border-radius:12px}
+.lightbox button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+
+/* Aparecer ao fazer scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal,.rise{opacity:1;transform:none}
+  .under::after{transform:none}
+}
+
+/* =====================================================================
+   PC E TABLET: colunas lado a lado, conteúdo de ponta a ponta
+   ===================================================================== */
+@media (min-width:900px){
+  .hero{grid-template-columns:1.2fr .8fr;align-items:center;gap:4vw;padding-top:40px;padding-bottom:60px;min-height:calc(100vh - 60px)}
+  .phone{width:min(32vw,calc((100vh - 170px) * .5625 + 16px))}
+  .f1{left:-4%}.f2{right:-4%}.f3{left:-2%}
+
+  .what{grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
+
+  .uses{grid-template-columns:repeat(3,1fr);gap:18px}
+
+  .pain-list{grid-template-columns:1fr 1fr}
+
+  .help{grid-template-columns:1fr 1fr;align-items:center;gap:4vw}
+  .help .head{grid-column:1/-1}
+
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stat:nth-child(odd)::after{display:none}
+  .stat:not(:last-child)::after{content:"";display:block;position:absolute;right:0;top:25%;bottom:25%;width:1px;background:rgba(255,255,255,.12)}
+
+  .chat-body{grid-template-columns:repeat(4,1fr);gap:18px;padding:24px}
+
+  .faq{grid-template-columns:1fr 1fr;gap:14px}
+
+  .offer-card{grid-template-columns:1fr 1fr;column-gap:5vw;align-items:start}
+  .offer-card .left{display:grid;gap:22px;align-content:start}
+  .offer-card .order{grid-row:span 1}
+}
+</style>
+</head>
+
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ===================================================== -->
+<!-- BARRA DE URGÊNCIA                                       -->
+<!-- ===================================================== -->
+<div class="topbar" role="note">
+  🚚 <b>Entrega GRÁTIS em Maputo e Matola</b> para encomendas confirmadas hoje · Poucas unidades em stock
+  <br><span class="timer">Termina em <span class="cd">--:--:--</span></span>
+</div>
+
+<div class="page">
+
+  <!-- ===================================================== -->
+  <!-- 1. HERO + DEPOIMENTO (toca sozinho, sem som)            -->
+  <!-- ===================================================== -->
+  <section class="section hero">
+    <div class="hero-text">
+      <span class="alert rise d1">⚠️ Quando foi a última vez que limpaste ali?</span>
+      <h1 class="rise d2">A <span class="rust">ferrugem</span> e a sujidade estão a comer o teu eletrodoméstico <span class="under">por baixo.</span></h1>
+      <p class="sub rise d3">E tu não vês. Com a <strong>Base com Rodas</strong> puxas o aparelho com <strong>um dedo</strong>, limpas tudo e voltas a pôr.</p>
+
+      <div class="ctas rise d4">
+        <a href="#oferta" class="btn btn-green">Quero a minha · 1.400 MT</a>
+      </div>
+
+      <div class="chips rise d5">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Entrega grátis</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Pagas na entrega</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Até 226 kg</span>
+      </div>
+    </div>
+
+    <div class="stage rise d3">
+      <div class="phone">
+        <div class="screen">
+          <span class="live"><i></i>DEPOIMENTO REAL</span>
+          <!-- Começa sozinho COM SOM. Se o navegador bloquear o som, começa sem som
+               e o som liga-se no 1.º toque do cliente em qualquer sítio da página. -->
+          <video id="heroVideo" src="DP.mp4" loop playsinline autoplay preload="auto"></video>
+          <span class="sound" id="soundHint" hidden>🔊 Toca no ecrã para ouvir</span>
+        </div>
+      </div>
+      <div class="float f1"><span class="ic">🛞</span><span><b>24</b>rodas reforçadas</span></div>
+      <div class="float f3"><span class="ic">🏋️</span><span><b>226 kg</b>de carga</span></div>
+    </div>
+  </section>
+
+  <!-- Faixa em movimento -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>ENTREGA GRÁTIS EM MAPUTO E MATOLA</span><span>PAGAS SÓ NA ENTREGA</span><span>24 RODAS</span><span>ATÉ 226 KG</span><span>SEM FERRAMENTAS</span>
+      <span>ENTREGA GRÁTIS EM MAPUTO E MATOLA</span><span>PAGAS SÓ NA ENTREGA</span><span>24 RODAS</span><span>ATÉ 226 KG</span><span>SEM FERRAMENTAS</span>
+    </div>
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- 2. O QUE É (vídeo real, toca sozinho)                   -->
+  <!-- ===================================================== -->
+  <section class="section what" id="oque">
+    <div class="reveal">
+      <span class="eyebrow">O que é</span>
+      <h2>2 bases com 24 rodas que ficam por baixo do aparelho</h2>
+      <p>Pões por baixo, <strong>puxas para limpar</strong> e <strong>travas</strong>. Fica firme no sítio.</p>
+      <div class="specs">
+        <span>🛞 24 rodas</span><span>🏋️ Até 226 kg</span><span>📏 45 a 70 cm</span><span>🔧 Sem ferramentas</span>
+      </div>
+    </div>
+    <div class="media r11 reveal" data-label="produto-real.mp4">
+      <span class="tag"><i></i>IMAGENS REAIS</span>
+      <video class="autoloop" src="produto-real.mp4#t=0.1" muted autoplay loop playsinline preload="metadata"></video>
+    </div>
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- SERVE PARA QUÊ                                          -->
+  <!-- ===================================================== -->
+  <section class="section">
+    <div class="reveal">
+      <span class="eyebrow">Não é só para a geleira</span>
+      <h2>Protege os aparelhos mais pesados da tua casa</h2>
+    </div>
+    <div class="uses">
+      <div class="use reveal">
+        <div class="em">❄️</div>
+        <h3>Arcas e congeladores</h3>
+        <p>Fim da ferrugem. O ar passa por baixo e puxas para limpar ou descongelar.</p>
+      </div>
+      <div class="use reveal">
+        <div class="em">🔥</div>
+        <h3>Fogões a gás ou eléctricos</h3>
+        <p>Puxas, limpas a gordura de trás e travas. Fica firme enquanto cozinhas.</p>
+      </div>
+      <div class="use reveal">
+        <div class="em">🧺</div>
+        <h3>Máquinas de lavar e geleiras</h3>
+        <p>As almofadas absorvem a vibração. A máquina não "anda" nem risca o mosaico.</p>
+      </div>
+    </div>
+    <div class="measure reveal">
+      <b>45–70 cm</b>
+      <span>Serve em qualquer aparelho com 4 pés ou base plana dentro desta medida. Até 226 kg.</span>
+    </div>
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- 3. DOR vs SOLUÇÃO                                       -->
+  <!-- ===================================================== -->
+  <section class="section pain">
+    <div class="reveal">
+      <span class="eyebrow">O problema que ninguém vê</span>
+      <h2>Porque é que ninguém limpa ali?</h2>
+    </div>
+    <div class="pain-list">
+      <div class="reveal"><span class="x">✕</span><span>É preciso <strong>arrastar 80 kg</strong> pelo chão.</span></div>
+      <div class="reveal"><span class="x">✕</span><span>O <strong>mosaico fica riscado</strong> e os pés partem.</span></div>
+      <div class="reveal"><span class="x">✕</span><span>Ficas com <strong>dores nas costas</strong> durante dias.</span></div>
+      <div class="reveal"><span class="x">✕</span><span>Entretanto, a <strong>ferrugem e as baratas</strong> crescem.</span></div>
+    </div>
+    <div class="turn reveal">✅ Com a <strong>Base com Rodas</strong>, puxas, limpas e voltas a pôr. <strong>Em segundos.</strong></div>
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- 4. ANTES E DEPOIS (vídeo, toca sozinho)                 -->
+  <!-- ===================================================== -->
+  <section class="section help">
+    <div class="head reveal">
+      <span class="eyebrow">Como ajuda</span>
+      <h2>Antes e depois da Base com Rodas</h2>
+    </div>
+
+    <div class="media r45 reveal" data-label="AED.mp4">
+      <div class="ba-labels"><span>ANTES</span><span>DEPOIS</span></div>
+      <video class="autoloop" src="AED.mp4#t=0.1" muted autoplay loop playsinline preload="metadata"></video>
+    </div>
+
+    <div class="features">
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l3 13H3z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+        <div><h3>Suporta até <span class="big">226 kg</span></h3><p>24 rodas reforçadas. Aguenta arcas cheias.</p></div>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-5 4 10 3-7 2 2h6"/></svg></div>
+        <div><h3>Absorve a vibração</h3><p>4 almofadas antiderrapantes. Menos barulho na centrifugação.</p></div>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div><h3>Travões de segurança</h3><p>Bloqueias as rodas e não sai do sítio.</p></div>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></div>
+        <div><h3>Ajusta de 45 a 70 cm</h3><p>Parafusos à mão. Sem ferramentas.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- NÚMEROS (contam ao aparecer)                            -->
+  <!-- ===================================================== -->
+  <section class="section stats">
+    <div class="stat"><b data-count="24">0</b><span>rodas reforçadas</span></div>
+    <div class="stat"><b><span data-count="226">0</span> <small>kg</small></b><span>de carga máxima</span></div>
+    <div class="stat"><b>45–70 <small>cm</small></b><span>ajustável</span></div>
+    <div class="stat"><b>Grátis</b><span>entrega em Maputo e Matola</span></div>
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- 5. PROVA SOCIAL                                         -->
+  <!-- Gravações: mostram a 1.ª imagem e SÓ tocam ao clicar    -->
+  <!-- ===================================================== -->
+  <section class="section">
+    <div class="reveal">
+      <span class="eyebrow">Quem já recebeu</span>
+      <h2>Ouve quem já comprou</h2>
+    </div>
+
+    <div class="chat reveal">
+      <div class="chat-head">
+        <div class="av">BR</div>
+        <div><b>Clientes · Base com Rodas</b><small>Maputo e Matola</small></div>
+      </div>
+
+      <div class="chat-body">
+        <span class="day">Mensagens reais de clientes</span>
+
+        <!-- Áudio 1 (gravação de ecrã) -->
+        <div class="bubble">
+          <div class="who c1">Cliente da Matola</div>
+          <div class="media r916" data-label="vd1.mp4">
+            <!-- #t=0.1 faz aparecer a 1.ª imagem sem tocar o vídeo -->
+            <video src="vd1.mp4#t=0.1" playsinline preload="metadata"></video>
+            <button class="tap" type="button" aria-label="Ouvir áudio do cliente">
+              <span class="circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+              <span>🎙️ Ouvir áudio</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Áudio 2 (gravação de ecrã) -->
+        <div class="bubble">
+          <div class="who c2">Cliente da Polana</div>
+          <div class="media r916" data-label="gravacao2.mp4">
+            <video src="AED2.mp4#t=0.1" playsinline preload="metadata"></video>
+            <button class="tap" type="button" aria-label="Ouvir áudio do cliente">
+              <span class="circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+              <span>🎙️ Ouvir áudio</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Print 1 -->
+        <div class="bubble">
+          <div class="media print" data-label="prova2.jpeg">
+            <img src="prova2.jpeg" alt="Mensagem de cliente" loading="lazy" decoding="async" data-zoom onerror="this.style.display='none'">
+          </div>
+          <div class="meta">toca para ampliar</div>
+        </div>
+
+        <!-- Print 2 -->
+        <div class="bubble">
+          <div class="media print" data-label="prova1.jpeg">
+            <img src="prova.jpeg" alt="Mensagem de cliente" loading="lazy" decoding="async" data-zoom onerror="this.style.display='none'">
+          </div>
+          <div class="meta">toca para ampliar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- DÚVIDAS                                                 -->
+  <!-- ===================================================== -->
+  <section class="section" style="padding-top:0">
+    <div class="reveal">
+      <span class="eyebrow">Dúvidas</span>
+      <h2>Perguntas que os clientes fazem</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Pago alguma coisa agora?</summary><p>Não. Pagas os 1.400 MT só quando receberes.</p></details>
+      <details><summary>E se vier com defeito?</summary><p>Conferes à frente do entregador. Se não estiver bem, não pagas.</p></details>
+      <details><summary>Serve no meu aparelho?</summary><p>Serve se tiver 4 pés ou base plana com 45 a 70 cm de profundidade. Na dúvida, mede e manda-nos a medida.</p></details>
+      <details><summary>Aguenta uma arca cheia?</summary><p>Sim. Suporta até 226 kg.</p></details>
+      <details><summary>As rodas riscam o mosaico?</summary><p>Não. As 24 rodas são de polímero de alta densidade e distribuem o peso sem deixar marcas.</p></details>
+      <details><summary>Fica firme ou anda sozinho?</summary><p>Tem travões. Bloqueias as rodas e fica parado no sítio.</p></details>
+      <details><summary>É difícil de montar?</summary><p>Não. Ajustas com os parafusos à mão. Não precisas de ferramentas.</p></details>
+      <details><summary>O que vem na caixa?</summary><p>2 bases com 24 rodas no total e 4 almofadas antiderrapantes.</p></details>
+      <details><summary>É de metal ou de plástico?</summary><p>A estrutura é metálica. As rodas são de polímero de alta densidade.</p></details>
+      <details><summary>Serve para móveis?</summary><p>Sim. Armários, estantes e outros móveis com base plana ou 4 pés, dentro de 45 a 70 cm.</p></details>
+      <details><summary>A entrega é mesmo grátis?</summary><p>Sim, em qualquer bairro de Maputo e Matola.</p></details>
+    </div>
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- 6. OFERTA + FORMULÁRIO                                  -->
+  <!-- ===================================================== -->
+  <section class="section offer" id="oferta">
+    <div class="offer-head reveal">
+      <span class="eyebrow">Oferta de hoje</span>
+      <h2>Garante a tua antes que acabe</h2>
+      <span class="timer">A oferta termina em <span class="cd">--:--:--</span></span>
+    </div>
+
+    <div class="glow reveal">
+      <div class="offer-card">
+        <div class="left">
+          <span class="ribbon">-28% só hoje</span>
+          <div class="price"><s>1.950 MT</s><b>1.400 <small>MT</small></b></div>
+          <span class="save">Poupas 550 MT</span>
+          <ul class="incl">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><strong>Par de 2 bases</strong> com 24 rodas</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><strong>4 almofadas</strong> antiderrapantes</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><strong>Entrega grátis</strong> em Maputo e Matola</span></li>
+          </ul>
+          <div class="seal">
+            <div class="stamp"><b>RISCO</b>ZERO</div>
+            <p><strong>Pagas só na entrega</strong>Zero agora. Recebes, confirmas e pagas.</p>
+          </div>
+        </div>
+
+        <form class="order" id="orderForm" novalidate>
+          <h3>Confirma a tua encomenda</h3>
+
+          <label>Nome
+            <input type="text" name="nome" placeholder="Ex: Ana Machava" autocomplete="name" required>
+          </label>
+
+          <label>Número de celular
+            <span class="tel"><em>+258</em><input type="tel" name="tel" inputmode="numeric" placeholder="84 123 4567" autocomplete="tel" maxlength="17" required></span>
+            <small class="err" id="telErr">Número inválido. Ex: 84 123 4567</small>
+          </label>
+
+          <span class="lbl">Onde entregamos?</span>
+          <div class="seg">
+            <label><input type="radio" name="cidade" value="Maputo" required><span>Maputo</span></label>
+            <label><input type="radio" name="cidade" value="Matola"><span>Matola</span></label>
+          </div>
+
+          <label>Bairro
+            <input type="text" name="bairro" placeholder="Ex: Polana Caniço, Liberdade..." required>
+          </label>
+
+          <label>Para que aparelho?
+            <select name="aparelho" required>
+              <option value="">Escolhe...</option>
+              <option>Geleira / Frigorífico</option>
+              <option>Arca / Congelador</option>
+              <option>Máquina de lavar</option>
+              <option>Fogão</option>
+              <option>Outro</option>
+            </select>
+          </label>
+
+          <label class="check">
+            <input type="checkbox" name="ok" required>
+            <span>Confirmo que vou estar disponível para receber e tenho <strong>1.400 MT para pagar na entrega</strong>.</span>
+          </label>
+
+          <button type="submit" class="btn-wa" id="orderBtn" disabled>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.2 7.9L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg>
+            Confirmar no WhatsApp
+          </button>
+          <p class="btn-sub">Depois envia a tua localização no WhatsApp 📍</p>
+          <div class="secure"><span>🔒 Sem pagamento online</span><span>🚚 Entrega grátis</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>Base com Rodas · Entregas em Maputo e Matola</footer>
+</div>
+
+
+<!-- BARRA FIXA EM BAIXO -->
+<div class="sticky" id="sticky">
+  <div class="in">
+    <div class="p"><b>1.400 MT</b><small>Paga na entrega</small></div>
+    <a href="#oferta">Quero encomendar</a>
+  </div>
+</div>
+
+<!-- Ampliar prints -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button aria-label="Fechar">×</button>
+  <img alt="">
+</div>
+
+
+<script>
+(function(){
+
+  /* ---------- 1. Contagem até à meia-noite (todas as .cd) ---------- */
+  var cds = document.querySelectorAll('.cd');
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var now = new Date(), end = new Date(now); end.setHours(23,59,59,999);
+    var s = Math.max(0, Math.floor((end - now) / 1000));
+    var t = pad(Math.floor(s/3600)) + ':' + pad(Math.floor(s%3600/60)) + ':' + pad(s%60);
+    cds.forEach(function(el){ el.textContent = t; });
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- 2. Vídeos automáticos (depoimento, produto, antes/depois) ----------
+     Carregam e tocam quando aparecem no ecrã; param quando saem. */
+  var loops = document.querySelectorAll('video.autoloop');
+  var hv = document.getElementById('heroVideo');
+  var clientePlaying = false; // true enquanto um áudio de cliente toca
+  function startLoop(v){
+    if (v === hv) { if (!clientePlaying) heroPlay(); return; }
+    if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){ mostrarPlay(v); });
+  }
+  /* Se o telemóvel bloquear o autoplay (ex.: modo de poupança de bateria),
+     aparece um botão "play" por cima do vídeo */
+  function mostrarPlay(v){
+    var box = v.parentNode;
+    if (box.querySelector('.tap-auto')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tap tap-auto';
+    b.innerHTML = '<span class="circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>Ver vídeo</span>';
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      v.muted = true; v.play().catch(function(){});
+      b.remove();
+    });
+    box.appendChild(b);
+  }
+  document.querySelectorAll('video.autoloop').forEach(function(v){
+    v.addEventListener('playing', function(){ var b = v.parentNode.querySelector('.tap-auto'); if (b) b.remove(); });
+  });
+  if ('IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.isIntersecting ? startLoop(e.target) : e.target.pause(); });
+    }, { threshold: 0.25 });
+    loops.forEach(function(v){ vo.observe(v); });
+    vo.observe(hv);
+  } else {
+    loops.forEach(startLoop);
+  }
+
+  /* ---------- 3. Depoimento com som ----------
+     Tenta tocar com som. Se o navegador não deixar (regra dos telemóveis),
+     toca sem som e liga o som no 1.º toque do cliente em qualquer sítio. */
+  var hint = document.getElementById('soundHint');
+  var somLigado = false;
+  function heroPlay(){
+    hv.muted = !somLigado && hv.muted;
+    hv.play().catch(function(){
+      hv.muted = true;
+      hint.hidden = false;
+      hv.play().catch(function(){});
+    });
+  }
+  function ligarSom(){
+    if (somLigado || clientePlaying) return;
+    somLigado = true;
+    hint.hidden = true;
+    hv.muted = false;
+    hv.currentTime = 0;
+    hv.play().catch(function(){});
+    ['pointerup','touchend','click','keydown'].forEach(function(ev){ document.removeEventListener(ev, ligarSom, true); });
+  }
+  ['pointerup','touchend','click','keydown'].forEach(function(ev){ document.addEventListener(ev, ligarSom, true); });
+  hv.addEventListener('volumechange', function(){ if (!hv.muted) { somLigado = true; hint.hidden = true; } });
+  heroPlay();
+
+  /* ---------- 4. Áudios dos clientes: só tocam ao clicar ---------- */
+  var audios = [];
+  function pauseAudios(except){ audios.forEach(function(v){ if (v !== except) v.pause(); }); }
+  document.querySelectorAll('.tap').forEach(function(btn){
+    var v = btn.parentNode.querySelector('video');
+    audios.push(v);
+    v.addEventListener('pause', function(){
+      clientePlaying = audios.some(function(x){ return !x.paused; });
+    });
+    btn.addEventListener('click', function(){
+      pauseAudios(v);
+      clientePlaying = true; hv.pause();
+      v.controls = true; btn.style.display = 'none';
+      v.play().catch(function(){});
+    });
+  });
+
+  /* ---------- 5. Formulário → WhatsApp ---------- */
+  var WHATSAPP_NUMERO = '258877238752'; // >>> o teu número
+
+  var form = document.getElementById('orderForm');
+  var obtn = document.getElementById('orderBtn');
+  function telLimpo(){
+    var d = form.elements.tel.value.replace(/\D/g, '');
+    if (d.indexOf('258') === 0 && d.length === 12) d = d.slice(3);
+    return d;
+  }
+  function telOk(){ return /^8[2-7]\d{7}$/.test(telLimpo()); }
+  var telErr = document.getElementById('telErr');
+  form.elements.tel.addEventListener('blur', function(){ telErr.classList.toggle('show', this.value.trim() !== '' && !telOk()); });
+  form.elements.tel.addEventListener('input', function(){ if (telOk()) telErr.classList.remove('show'); });
+  function valid(){
+    var f = form.elements;
+    return f.nome.value.trim().length > 1 && telOk() &&
+           form.querySelector('input[name=cidade]:checked') &&
+           f.bairro.value.trim().length > 1 && f.aparelho.value && f.ok.checked;
+  }
+  form.addEventListener('input',  function(){ obtn.disabled = !valid(); });
+  form.addEventListener('change', function(){ obtn.disabled = !valid(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!valid()) return;
+    var f = form.elements;
+    var msg =
+      'Olá! Quero encomendar a Base com Rodas por 1.400 MT, com pagamento na entrega.\n\n' +
+      'Nome: ' + f.nome.value.trim() + '\n' +
+      'Celular: +258 ' + telLimpo() + '\n' +
+      'Zona: ' + f.bairro.value.trim() + ', ' + form.querySelector('input[name=cidade]:checked').value + '\n' +
+      'Aparelho: ' + f.aparelho.value + '\n\n' +
+      'Vou enviar a minha localização agora.';
+    window.location.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msg);
+  });
+
+  /* ---------- 6. Ampliar prints ---------- */
+  var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('img[data-zoom]').forEach(function(img){
+    img.addEventListener('click', function(){ lbImg.src = img.src; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', function(){ lb.classList.remove('open'); });
+
+  /* ---------- 7. Barra fixa + barra de progresso ---------- */
+  var sticky = document.getElementById('sticky'), prog = document.getElementById('progress');
+  function onScroll(){
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    sticky.classList.toggle('show', y > 600);
+    prog.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- 8. Aparecer ao fazer scroll + números a contar ---------- */
+  function countUp(el){
+    var to = +el.dataset.count, t0 = null;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1400);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var rv = document.querySelectorAll('.reveal'), nums = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        if (e.target.dataset.count) countUp(e.target); else e.target.classList.add('in');
+        ro.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    rv.forEach(function(el){ ro.observe(el); });
+    nums.forEach(function(el){ ro.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+    nums.forEach(function(el){ el.textContent = el.dataset.count; });
+  }
+
+})();
+</script>
+</body>
+</html>
